@@ -1,5 +1,5 @@
 const API_KEY = "29429d25-8534-41c8-84fd-0c7d1fc06876";
-const API_URL = "http://localhost:8080/api";
+const API_URL = process.env.REACT_APP_API_URL || "http://localhost:8080/api";
 
 const shopsInfo = {
   email: "grlait23@mail.ru",
