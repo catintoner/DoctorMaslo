@@ -10,3 +10,5 @@ dist/
 # misc
 Creds.json
 .env
+.env.local
+.env.*.local
