@@ -1,7 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 //TODO: delete from this, now for debug
-import { getProducts } from "../../services/productService.js";
+import { getMainCategoriesCards } from "../../services/categoriesService.js";
 
 import "./MainPage.css";
 
@@ -15,49 +15,20 @@ import { shopsInfo } from "../../constants/constants";
 
 import mainHeaderImage from "../../images/header__mainImage.jpg";
 
-import cardTransmission from "../../images/card__transmission.jpg";
-import cardMotors from "../../images/card__motors.jpg";
-import cardDetails from "../../images/card__details.jpg";
-import cardFilters from "../../images/card__filters.jpg";
-import cardLubricants from "../../images/card__lubricants.jpg";
-import cardAcsess from "../../images/card__acsess.png";
-
 function MainPage({ getMaskForNumber }) {
 
-  const photosArray = [
-    {
-      title: "Трансмиссионные масла",
-      description: "Большой выбор трасмиссионых масел на Ваш автомобиль",
-      picture: cardTransmission
-    },
-    {
-      title: "Моторные масла",
-      description: "Огромный выбор моторных масел в наличии или доставкой от 1 дня",
-      picture: cardMotors
-    },
-    {
-      title: "Запчасти",
-      description: "Заказ автозапчастей по каталогам",
-      picture: cardDetails
-    },
-    {
-      title: "Фильтры",
-      description: "Воздушные, салонные, масляные, бензиновые на любой автомобиль",
-      picture: cardFilters
-    },
-    {
-      title: "Смазки",
-      description: "Смазки и присадки от ведущих фирм-производителей",
-      picture: cardLubricants
-    },
-    {
-      title: "Акссесуары и инструменты",
-      description: "Автоакссесуары, наборы инструментов, туристическое оборудование",
-      picture: cardAcsess
-    }
-  ];
-
+  const [mainCategoriesCards, setMainCategoriesCards] = useState([]);
   const [mapsMethods, setMapsMethods] = useState({});
+
+  useEffect(() => {
+    getMainCategoriesCards()
+      .then((data) => {
+        setMainCategoriesCards(data);
+      })
+      .catch((error) => {
+        console.error(error);
+      })
+  }, []);
 
   return (
     <>
@@ -65,20 +36,21 @@ function MainPage({ getMaskForNumber }) {
         <NavPanel
           getMaskForNumber={getMaskForNumber}
         />
-        <img className="header__mainImage" src={mainHeaderImage} alt="Девушка облакачивается на плакат с марками автохимии" />
+        <img className="header__mainImage" src={mainHeaderImage} alt="Девушка облокачивается на плакат с марками автохимии" />
       </header>
       <main>
         <section className="main__productsBlock">
-          <h1 id="ourProducts" className="productsBlock__title" onClick={getProducts}>Наша продукция</h1>
+          <h1 id="ourProducts" className="productsBlock__title">Наша продукция</h1>
           <p className="productsBlock__subtitle">В наличии и под заказ</p>
           <div className="productsBlock__container">
-            {photosArray.map((card) => {
+            {mainCategoriesCards.map((categoryCard) => {
               return (
                 <Card
-                  key={card.title}
-                  title={card.title}
-                  picture={card.picture}
-                  description={card.description}
+                  key={categoryCard.id}
+                  title={categoryCard.name}
+                  picture={categoryCard.picture}
+                  description={categoryCard.description}
+                  linkTo={`/catalog/${categoryCard.id}`}
                 />
               );
             })}

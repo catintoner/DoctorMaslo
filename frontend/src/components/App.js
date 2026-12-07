@@ -6,6 +6,7 @@ import "./App.css";
 
 import MainPage from "../pages/mainPage/MainPage";
 import PageNotFound from "../pages/pageNotFound/PageNotFound";
+import ProductGrid from "./ProductGrid/ProductGrid";
 
 function App() {
 
@@ -28,6 +29,11 @@ function App() {
               getMaskForNumber={getMaskForNumber}
             />
           }
+        />
+
+        <Route
+          path="/catalog/:categoryId"
+          element={<ProductGrid getMaskForNumber={getMaskForNumber} />}
         />
 
         <Route path="*"
