@@ -4,7 +4,7 @@
 # --- SETTINGS ---
 $ServerIP = "200.165.225.216"
 $ServerUser = "root"
-$RemotePath = "/var/www/doctormaslo-frontend/build"
+$RemotePath = "/var/www/doctormaslo/frontend/build"
 $LocalBackupPath = "F:\catintoner\DoctorMaslo\_backups"
 
 # --- COLORS ---
