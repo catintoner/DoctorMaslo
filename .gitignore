@@ -12,3 +12,5 @@ Creds.json
 .env
 .env.local
 .env.*.local
+.env.*
+!.env.example
