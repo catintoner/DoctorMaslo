@@ -4,6 +4,9 @@ import "./CatalogPage.css";
 
 import NavPanel from "../../components/NavPanel/NavPanel";
 import MainBackgroundImage from "../../components/MainBackgroundImage/MainBackgroundImage";
+import SearchBar from "../../components/SearchBar/SearchBar";
+import FilterPanel from "../../components/FilterPanel/FilterPanel";
+import ProductGrid from "../../components/ProductGrid/ProductGrid";
 import Footer from "../../components/Footer/Footer";
 
 function CatalogPage(props) {
@@ -11,26 +14,23 @@ function CatalogPage(props) {
     <>
       <header>
         <NavPanel
-         getMaskForNumber={props.getMaskForNumber}
+          getMaskForNumber={props.getMaskForNumber}
         />
         <MainBackgroundImage />
       </header>
       <main>
-        <section className="notFound__mainText">
-          <p className="text__section">Ой!</p>
-          <p className="text__section">404</p>
-        </section>
-        <figure className="notFound__content">
-          <div className="notFound__textBlock">
-            <figcaption className="notFound__description">i am a catalog!!</figcaption>
-            <button className="notFound__backButton"
-              onClick={props.handleGoBack}
-            >Вернуться обратно</button>
-          </div>
-        </figure>
+        <SearchBar>
+
+        </SearchBar>
+        <FilterPanel>
+
+        </FilterPanel>
+        <ProductGrid>
+
+        </ProductGrid>
       </main>
       <footer>
-      <Footer
+        <Footer
           getMaskForNumber={props.getMaskForNumber}
         />
       </footer>
