@@ -1,6 +1,6 @@
 import React from "react";
 
-import './PageNotFound.css';
+import "./PageNotFound.css";
 
 import NavPanel from "../../components/NavPanel/NavPanel";
 import Footer from "../../components/Footer/Footer";

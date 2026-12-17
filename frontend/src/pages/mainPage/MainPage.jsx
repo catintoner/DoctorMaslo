@@ -6,14 +6,13 @@ import { getMainCategoriesCards } from "../../services/categoriesService.js";
 import "./MainPage.css";
 
 import NavPanel from "../../components/NavPanel/NavPanel";
+import MainBackgroundImage from "../../components/MainBackgroundImage/MainBackgroundImage";
 import Card from "../../components/Card/Card";
 import YandexMaps from "../../components/YandexMaps/YandexMaps";
 import ShopDescription from "../../components/ShopDescription/ShopDescription";
 import Footer from "../../components/Footer/Footer";
 
 import { shopsInfo } from "../../constants/constants";
-
-import mainHeaderImage from "../../images/header__mainImage.jpg";
 
 function MainPage({ getMaskForNumber }) {
 
@@ -36,7 +35,7 @@ function MainPage({ getMaskForNumber }) {
         <NavPanel
           getMaskForNumber={getMaskForNumber}
         />
-        <img className="header__mainImage" src={mainHeaderImage} alt="Девушка облокачивается на плакат с марками автохимии" />
+        <MainBackgroundImage />
       </header>
       <main>
         <section className="main__productsBlock">

@@ -1,10 +1,9 @@
-import React from 'react';
-
 import { Route, Routes, useNavigate } from "react-router-dom";
 
 import "./App.css";
 
 import MainPage from "../pages/mainPage/MainPage";
+import CatalogPage from "../pages/catalogPage/CatalogPage";
 import PageNotFound from "../pages/pageNotFound/PageNotFound";
 import ProductGrid from "./ProductGrid/ProductGrid";
 
@@ -26,6 +25,16 @@ function App() {
         <Route exact path="/"
           element={
             <MainPage
+              getMaskForNumber={getMaskForNumber}
+            />
+          }
+        />
+
+        <Route
+          path="/catalog"
+          element={
+            <CatalogPage
+              handleGoBack={handleGoBack}
               getMaskForNumber={getMaskForNumber}
             />
           }
